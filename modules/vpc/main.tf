@@ -105,13 +105,4 @@ resource "aws_security_group" "web" {
     Name = "${var.name_prefix}-web-sg"
   })
 }
-lifecycle {
-  precondition {
-    condition = (
-      length(var.public_subnet_cidrs) <= length(var.availability_zones) &&
-      length(var.private_subnet_cidrs) <= length(var.availability_zones)
-    )
 
-    error_message = "The number of public and private subnets cannot exceed the number of available Availability Zones."
-  }
-}
